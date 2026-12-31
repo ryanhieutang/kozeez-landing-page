@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import dynamic from 'next/dynamic';
+import Map from '../components/MapLoader';
 import apartments from '../data/apartments';
 import { FaCalendarAlt, FaBed, FaBath, FaUserFriends } from 'react-icons/fa';
 import SortDropdown from '../components/sortDropdown';
@@ -31,11 +31,6 @@ const PopupContainer = ({ children }) => {
 };
 
 gsap.registerPlugin(ScrollTrigger);
-
-const Map = dynamic(() => import('../components/map'), {
-  ssr: false,
-  loading: () => <div className="text-white">Loading map...</div>,
-});
 
 export default function SearchPage() {
   const [selectedApartment, setSelectedApartment] = useState(apartments[0]);
